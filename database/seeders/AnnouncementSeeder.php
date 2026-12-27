@@ -10,7 +10,7 @@ class AnnouncementSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::query()->where('email', 'admin@uia.ac.id')->first();
+        $admin = User::query()->where('email', 'superadmin@uia.ac.id')->first() ?? User::query()->first();
 
         $items = [
             [

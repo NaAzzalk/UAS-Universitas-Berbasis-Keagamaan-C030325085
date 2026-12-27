@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PengumumanController;
@@ -27,3 +28,20 @@ Route::get('/pengumuman/{slug}', [PengumumanController::class, 'show'])->name('p
 // Program studi
 Route::get('/program-studi', [ProgramStudiController::class, 'index'])->name('prodi.index');
 Route::get('/program-studi/{slug}', [ProgramStudiController::class, 'show'])->name('prodi.show');
+
+// Autentikasi login/logout
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Proteksi panel admin: wajib login, akun aktif, dan memiliki role super_admin atau editor
+Route::middleware(['auth', 'active', 'role:super_admin|editor'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', function () {
+            return response('Panel Admin UIA — Akses Terverifikasi', 200);
+        })->name('dashboard');
+    });

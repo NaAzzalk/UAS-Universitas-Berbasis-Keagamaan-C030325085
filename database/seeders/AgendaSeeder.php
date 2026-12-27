@@ -10,7 +10,7 @@ class AgendaSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::query()->where('email', 'admin@uia.ac.id')->first();
+        $admin = User::query()->where('email', 'superadmin@uia.ac.id')->first() ?? User::query()->first();
         $editor = User::query()->where('email', 'editor@uia.ac.id')->first() ?? $admin;
 
         $items = [
