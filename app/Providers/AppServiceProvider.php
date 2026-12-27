@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Agenda;
 use App\Models\Announcement;
 use App\Models\News;
+use App\Policies\AgendaPolicy;
 use App\Policies\AnnouncementPolicy;
 use App\Policies\NewsPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -24,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::policy(Agenda::class, AgendaPolicy::class);
         Gate::policy(News::class, NewsPolicy::class);
         Gate::policy(Announcement::class, AnnouncementPolicy::class);
     }

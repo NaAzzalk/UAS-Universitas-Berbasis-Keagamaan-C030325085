@@ -26,6 +26,8 @@ class Agenda extends Model
         'status_acara',
         'publikasi',
         'is_active',
+        'is_featured',
+        'urutan',
         'deskripsi',
         'user_id',
     ];
@@ -37,6 +39,8 @@ class Agenda extends Model
             'tanggal_selesai' => 'date',
             'kuota' => 'integer',
             'is_active' => 'boolean',
+            'is_featured' => 'boolean',
+            'urutan' => 'integer',
         ];
     }
 
@@ -53,6 +57,16 @@ class Agenda extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('publikasi', 'Published');
+    }
+
+    public function scopeFeatured(Builder $query): Builder
+    {
+        return $query->where('is_featured', true);
+    }
+
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('urutan')->orderBy('tanggal_mulai')->orderBy('jam_mulai');
     }
 
     /**
