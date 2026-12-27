@@ -1,5 +1,6 @@
 <?php
 
+
 namespace Database\Seeders;
 
 use App\Models\User;
@@ -10,20 +11,30 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
-    public function run(): void
-    {
-        // User::factory(10)->create();
+    public function run(): void {
+    $this->call([
+        AkademikSeeder::class,
+    ]);
+}
+    
+    
+}
+
+
 /*
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-        */
-        $this->call([
-            MahasiswaSeeder::class,
-            ]);
+namespace Database\Seeders;
+
+use App\Models\User;
+use App\Models\Matakuliah;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder {
+    public function run(): void {
+        // Buat 5 Dosen Dummy
+        User::factory()->count(5)->create();
+
+        // Buat 25 Mata Kuliah Dummy
+        Matakuliah::factory()->count(25)->create();
     }
 }
+    */

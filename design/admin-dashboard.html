@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Ringkasan Portal — UIA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b28cb1f7d1efeee3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#064e3b',
+        'on-primary': '#ffffff',
+        'primary-hover': '#047857',
+        'on-primary-hover': '#ffffff',
+        'soft-emerald': '#ecfdf5',
+        'on-soft-emerald': '#064e3b',
+        'accent': '#c89b3c',
+        'on-accent': '#0f172a',
+        'soft-gold': '#fef9ee',
+        'on-soft-gold': '#0f172a',
+        'surface': '#fafaf9',
+        'on-surface': '#0f172a',
+        'surface-card': '#ffffff',
+        'on-surface-card': '#0f172a',
+        'on-surface-secondary': '#475569',
+        'border': '#e2e8f0',
+        'danger': '#e11d48',
+        'on-danger': '#ffffff',
+        'teal-badge': '#0f766e',
+        'on-teal-badge': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Sidebar Kiri Tetap 260px (#064e3b) -->
+  <aside class="w-[260px] min-h-screen bg-primary text-on-primary flex flex-col shrink-0 relative overflow-hidden">
+    <!-- Watermark Bintang Geometris 8 Sudut di Bawah Sidebar -->
+    <svg class="absolute -left-10 -bottom-10 w-56 h-56 text-on-primary opacity-[0.05] pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <rect x="40" y="40" width="120" height="120" stroke="currentColor" stroke-width="4"></rect>
+      <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="4"></rect>
+      <circle cx="100" cy="100" r="32" stroke="currentColor" stroke-width="3"></circle>
+    </svg>
+
+    <!-- Brand Header -->
+    <div class="h-16 px-5 flex items-center gap-3 border-b border-on-primary/15 shrink-0">
+      <div class="w-9 h-9 rounded-md bg-on-primary/10 border border-accent flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-accent" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="6" y="6" width="20" height="20" stroke="currentColor" stroke-width="1.75"></rect>
+          <rect x="6" y="6" width="20" height="20" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.75"></rect>
+        </svg>
+      </div>
+      <div>
+        <span data-design-text-token="title-sm" class="block font-title text-title-sm text-on-primary leading-tight">UIA Admin Portal</span>
+        <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-primary/70">Panel Pengelola</span>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi -->
+    <nav aria-label="Menu Admin" class="relative z-10 flex-1 py-4 flex flex-col gap-5 overflow-y-auto">
+      <div class="px-3">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-on-primary/15 border-l-4 border-accent text-on-primary">
+          <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+      </div>
+
+      <div class="px-3 flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm text-on-primary/60 uppercase tracking-wider mb-1">MODUL UTAMA</span>
+        <a href="#" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Agenda &amp; Kegiatan</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Baru</span>
+        </a>
+      </div>
+
+      <div class="px-3 flex flex-col gap-0.5">
+        <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm text-on-primary/60 uppercase tracking-wider mb-1">KONTEN PORTAL</span>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">view_carousel</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Hero Slider</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">record_voice_over</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Sambutan Pimpinan</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">newspaper</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Berita</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">campaign</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Pengumuman</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">flag</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Visi &amp; Misi</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">school</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Program Studi</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">apartment</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Fasilitas</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">format_quote</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Testimoni</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">link</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Tautan Sistem</span></a>
+      </div>
+
+      <div class="px-3 flex flex-col gap-0.5">
+        <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm text-on-primary/60 uppercase tracking-wider mb-1">SISTEM</span>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">group</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Manajemen Pengguna</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary"><span class="material-symbols-outlined text-lg" aria-hidden="true">settings</span><span data-design-text-token="body-sm" class="font-body text-body-sm">Pengaturan Situs</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Topbar Putih -->
+    <header class="h-16 bg-surface-card border-b border-border px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
+      <nav aria-label="Breadcrumb">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Admin / <strong class="text-on-surface">Dashboard</strong></span>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="#" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border border-border bg-surface text-primary hover:bg-soft-emerald font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Lihat Website ↗</span>
+        </a>
+
+        <button type="button" aria-label="Notifikasi" class="relative w-9 h-9 rounded-full border border-border hover:bg-soft-emerald flex items-center justify-center text-on-surface-secondary">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+
+        <div class="flex items-center gap-3 pl-3 border-l border-border">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AR</div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">H. Ahmad Ridwan</span>
+            <span data-design-text-token="label-sm" class="self-start mt-0.5 px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Super Admin</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface-secondary hover:bg-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten Dashboard -->
+    <main class="flex-1 p-8 flex flex-col gap-8">
+
+      <!-- Sapaan & Aksi Cepat -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-title text-headline-md text-on-surface">Assalamu&#39;alaikum, H. Ahmad Ridwan</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary mt-1">Ringkasan aktivitas konten dan jadwal portal Universitas Islam Al-Hikmah.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shadow-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">+ Tambah Agenda</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-primary bg-surface-card text-primary hover:bg-soft-emerald font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg">+ Tulis Berita</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Atas: 5 Kartu Metrik -->
+      <div class="grid grid-cols-5 gap-5 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-headline-md text-on-surface tabular-nums">42</span>
+            <span class="w-10 h-10 rounded-md bg-soft-emerald text-on-soft-emerald flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">newspaper</span>
+            </span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Total Berita</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-headline-md text-on-surface tabular-nums">8</span>
+            <span class="w-10 h-10 rounded-md bg-soft-gold text-on-soft-gold flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">campaign</span>
+            </span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Pengumuman Aktif</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-headline-md text-on-surface tabular-nums">12</span>
+            <span class="w-10 h-10 rounded-md bg-soft-emerald text-on-soft-emerald flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">event</span>
+            </span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Agenda Mendatang</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-headline-md text-on-surface tabular-nums">14</span>
+            <span class="w-10 h-10 rounded-md bg-soft-gold text-on-soft-gold flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">school</span>
+            </span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Program Studi</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-headline-md text-on-surface tabular-nums">18</span>
+            <span class="w-10 h-10 rounded-md bg-soft-emerald text-on-soft-emerald flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">apartment</span>
+            </span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Fasilitas Kampus</p>
+        </article>
+      </div>
+
+      <!-- Baris Bawah: 2 Kartu Tabel Ringkasan 6/6 -->
+      <div class="grid grid-cols-12 gap-6 items-stretch">
+
+        <!-- Tabel Ringkasan 1: Agenda Kajian Terdekat -->
+        <section class="col-span-6 bg-surface-card border border-border rounded-lg shadow-sm flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="px-6 py-4 border-b border-border flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agenda Kajian Terdekat</h2>
+              <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover">Lihat Semua →</a>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th scope="col" class="px-6 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Kegiatan</span></th>
+                  <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Jadwal</span></th>
+                  <th scope="col" class="px-6 py-3 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Kajian Tafsir Tematik: Etika Digital</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">28 Des • 09.00</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-emerald text-on-soft-emerald font-label text-label-sm">Akan Datang</span></td>
+                </tr>
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Halaqah Hadits Arbain An-Nawawi</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">28 Des • 16.00</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-emerald text-on-soft-emerald font-label text-label-sm">Akan Datang</span></td>
+                </tr>
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Dzikir &amp; Doa Akhir Tahun</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">30 Des • 16.00</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Berlangsung</span></td>
+                </tr>
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Seminar Nasional Ekonomi Syariah</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">04 Jan • 08.30</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-emerald text-on-soft-emerald font-label text-label-sm">Akan Datang</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tabel Ringkasan 2: Berita Terbaru -->
+        <section class="col-span-6 bg-surface-card border border-border rounded-lg shadow-sm flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="px-6 py-4 border-b border-border flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Berita Terbaru</h2>
+              <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover">Lihat Semua →</a>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-border">
+                <tr>
+                  <th scope="col" class="px-6 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Judul Berita</span></th>
+                  <th scope="col" class="px-4 py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Tanggal</span></th>
+                  <th scope="col" class="px-6 py-3 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Kategori</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Prodi PAI Raih Akreditasi Unggul BAN-PT</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">22 Des 2026</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-emerald text-on-soft-emerald font-label text-label-sm">Prestasi</span></td>
+                </tr>
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Wisuda ke-24 UIA Luluskan 840 Wisudawan</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">18 Des 2026</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-gold text-on-soft-gold font-label text-label-sm">Akademik</span></td>
+                </tr>
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Juara 1 Debat Ekonomi Islam Nasional</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">12 Des 2026</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-emerald text-on-soft-emerald font-label text-label-sm">Mahasiswa</span></td>
+                </tr>
+                <tr class="hover:bg-soft-emerald/50">
+                  <td class="px-6 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Kerja Sama Pertukaran Mahasiswa Al-Azhar</span></td>
+                  <td class="px-4 py-3.5 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">05 Des 2026</span></td>
+                  <td class="px-6 py-3.5 text-right"><span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-soft-gold text-on-soft-gold font-label text-label-sm">Kemitraan</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+
+
+</body></html>
