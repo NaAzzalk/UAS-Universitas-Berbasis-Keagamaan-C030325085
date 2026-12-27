@@ -14,8 +14,8 @@
     $kategori = data_get($item, 'kategori') ?: $category;
     $rawDate = $date ?? data_get($item, 'tanggal_terbit');
     $formattedDate = $rawDate instanceof \DateTimeInterface
-        ? $rawDate->translatedFormat('d M Y')
-        : (is_string($rawDate) && $rawDate !== '' ? \Illuminate\Support\Carbon::parse($rawDate)->translatedFormat('d M Y') : null);
+        ? \Illuminate\Support\Carbon::instance($rawDate)->locale('id')->translatedFormat('d M Y')
+        : (is_string($rawDate) && $rawDate !== '' ? \Illuminate\Support\Carbon::parse($rawDate)->locale('id')->translatedFormat('d M Y') : null);
     $rawImage = $image ?? data_get($item, 'gambar_sampul');
     $imageUrl = $rawImage
         ? (str_starts_with($rawImage, 'http') || str_starts_with($rawImage, 'data:') ? $rawImage : asset('storage/' . ltrim($rawImage, '/')))

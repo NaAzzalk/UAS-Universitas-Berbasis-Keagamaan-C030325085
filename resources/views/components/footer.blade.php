@@ -14,6 +14,8 @@
 
     $homeUrl = Route::has('home') ? route('home') : url('/');
     $agendaUrl = Route::has('agenda.index') ? route('agenda.index') : url('/agenda');
+    $beritaUrl = Route::has('berita.index') ? route('berita.index') : ($homeUrl . '#berita');
+    $prodiUrl = Route::has('prodi.index') ? route('prodi.index') : ($homeUrl . '#program-studi');
     $links = collect($systemLinks ?? []);
 @endphp
 
@@ -48,9 +50,9 @@
                 <h3 class="mb-4 font-title text-title-sm text-accent">Tautan Cepat</h3>
                 <ul class="space-y-2.5 text-body-sm text-white/80">
                     <li><a href="{{ $homeUrl }}#profil" class="transition-colors hover:text-white">Profil Universitas</a></li>
-                    <li><a href="{{ $homeUrl }}#program-studi" class="transition-colors hover:text-white">Program Studi</a></li>
+                    <li><a href="{{ $prodiUrl }}" class="transition-colors hover:text-white">Program Studi</a></li>
                     <li><a href="{{ $agendaUrl }}" class="transition-colors hover:text-white">Agenda Kajian &amp; Kegiatan</a></li>
-                    <li><a href="{{ $homeUrl }}#berita" class="transition-colors hover:text-white">Berita &amp; Pengumuman</a></li>
+                    <li><a href="{{ $beritaUrl }}" class="transition-colors hover:text-white">Berita &amp; Kabar Kampus</a></li>
                     <li><a href="{{ $homeUrl }}#fasilitas" class="transition-colors hover:text-white">Fasilitas Kampus</a></li>
                 </ul>
             </div>

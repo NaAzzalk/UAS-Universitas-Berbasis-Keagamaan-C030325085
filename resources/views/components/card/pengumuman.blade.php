@@ -13,8 +13,8 @@
     $lampiran = $attachment ?? data_get($item, 'lampiran');
     $rawDate = $date ?? data_get($item, 'tanggal_terbit');
     $formattedDate = $rawDate instanceof \DateTimeInterface
-        ? $rawDate->translatedFormat('d M Y')
-        : (is_string($rawDate) && $rawDate !== '' ? \Illuminate\Support\Carbon::parse($rawDate)->translatedFormat('d M Y') : null);
+        ? \Illuminate\Support\Carbon::instance($rawDate)->locale('id')->translatedFormat('d M Y')
+        : (is_string($rawDate) && $rawDate !== '' ? \Illuminate\Support\Carbon::parse($rawDate)->locale('id')->translatedFormat('d M Y') : null);
     $link = $href !== '#'
         ? $href
         : (data_get($item, 'slug') && Route::has('pengumuman.show') ? route('pengumuman.show', data_get($item, 'slug')) : '#');

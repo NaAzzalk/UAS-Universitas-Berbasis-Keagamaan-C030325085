@@ -11,16 +11,19 @@
 
     $homeUrl = Route::has('home') ? route('home') : url('/');
     $agendaUrl = Route::has('agenda.index') ? route('agenda.index') : url('/agenda');
+    $beritaUrl = Route::has('berita.index') ? route('berita.index') : ($homeUrl . '#berita');
+    $pengumumanUrl = Route::has('pengumuman.index') ? route('pengumuman.index') : ($homeUrl . '#pengumuman');
+    $prodiUrl = Route::has('prodi.index') ? route('prodi.index') : ($homeUrl . '#program-studi');
     $loginUrl = Route::has('login') ? route('login') : url('/login');
     $adminUrl = Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin');
 
     $navItems = [
         ['label' => 'Beranda', 'href' => $homeUrl, 'active' => request()->is('/')],
         ['label' => 'Profil', 'href' => $homeUrl . '#profil', 'active' => false],
-        ['label' => 'Program Studi', 'href' => $homeUrl . '#program-studi', 'active' => false],
+        ['label' => 'Program Studi', 'href' => $prodiUrl, 'active' => request()->is('program-studi*')],
         ['label' => 'Agenda', 'href' => $agendaUrl, 'active' => request()->is('agenda*')],
-        ['label' => 'Berita', 'href' => $homeUrl . '#berita', 'active' => request()->is('berita*')],
-        ['label' => 'Pengumuman', 'href' => $homeUrl . '#pengumuman', 'active' => request()->is('pengumuman*')],
+        ['label' => 'Berita', 'href' => $beritaUrl, 'active' => request()->is('berita*')],
+        ['label' => 'Pengumuman', 'href' => $pengumumanUrl, 'active' => request()->is('pengumuman*')],
         ['label' => 'Fasilitas', 'href' => $homeUrl . '#fasilitas', 'active' => false],
         ['label' => 'Kontak', 'href' => $homeUrl . '#kontak', 'active' => false],
     ];

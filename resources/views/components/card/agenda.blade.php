@@ -26,9 +26,9 @@
     $rawDate = $date ?? data_get($item, 'tanggal');
     $carbonDate = null;
     if ($rawDate instanceof \DateTimeInterface) {
-        $carbonDate = \Illuminate\Support\Carbon::instance($rawDate);
+        $carbonDate = \Illuminate\Support\Carbon::instance($rawDate)->locale('id');
     } elseif (is_string($rawDate) && $rawDate !== '') {
-        $carbonDate = \Illuminate\Support\Carbon::parse($rawDate);
+        $carbonDate = \Illuminate\Support\Carbon::parse($rawDate)->locale('id');
     }
     $dayNum = $carbonDate ? $carbonDate->format('d') : '--';
     $monthShort = $carbonDate ? mb_strtoupper($carbonDate->translatedFormat('M')) : '---';
