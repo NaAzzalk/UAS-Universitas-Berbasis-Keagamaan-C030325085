@@ -9,8 +9,24 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Lora', {
+                    weights: [400, 600, 700],
+                    styles: ['normal', 'italic'],
+                    fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+                    optimizedFallbacks: false,
+                    preload: [
+                        { weight: 700, style: 'normal' },
+                        { weight: 600, style: 'normal' },
+                    ],
+                }),
+                bunny('Plus Jakarta Sans', {
+                    weights: [400, 500, 600, 700],
+                    fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+                    optimizedFallbacks: false,
+                    preload: [
+                        { weight: 400, style: 'normal' },
+                        { weight: 600, style: 'normal' },
+                    ],
                 }),
             ],
         }),
