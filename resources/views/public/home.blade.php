@@ -31,7 +31,7 @@
                     class="h-full w-full object-cover"
                 >
                 {{-- Overlay emerald gelap agar teks tetap kontras tinggi --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/45" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/45" aria-hidden="true">
                 <x-watermark size="lg" position="top-right" opacity="opacity-[0.06]" />
 
                 <div class="uia-container relative z-10 flex h-full items-center">
@@ -67,6 +67,7 @@
                             </a>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
         @endforeach
